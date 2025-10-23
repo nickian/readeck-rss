@@ -104,15 +104,17 @@ class ReadeckRSS {
             if ( isset($article['title']) && $article['title'] ) {
 
                 $feed .= "\t\t<item>\n";
-                $feed .= "\t\t\t<title>" . $article['title'] . "</title>\n"; 
-                $feed .= "\t\t\t<link>" . $this->api_url.'/bookmarks'.$article['id'] . "</link>\n"; 
+                $feed .= "\t\t\t<title>" . $article['title'] . "</title>\n";
+                $feed .= "\t\t\t<link>" . $this->api_url.'/bookmarks/'.$article['id'] . "</link>\n";
                 $feed .= "\t\t\t<author>".implode(', ', $article['authors'])."</author>\n";
-                $feed .= "\t\t\t<source>" . $article['url'] . "</source>\n"; 
+                $feed .= "\t\t\t<source>" . $article['url'] . "</source>\n";
                 if ( isset($article['resources']['thumbnail']['src']) && $article['resources']['thumbnail']['src'] ) {
-                    $feed .= "\t\t\t<enclosure url=\"".$article['resources']['image']['src']."\" type=\"image/jpeg\"/>\n"; 
+                    $feed .= "\t\t\t<enclosure url=\"".$article['resources']['image']['src']."\" type=\"image/jpeg\"/>\n";
                 }
-                $feed .= "\t\t\t<description>" . $article['description'] . "</description>\n"; 
-                $feed .= "\t\t\t<pubDate>".date('r', strtotime($article['created']))."</pubDate>\n"; 
+                // Use full article content if available, otherwise fall back to description
+                $content = isset($article['text']) ? $article['text'] : $article['description'];
+                $feed .= "\t\t\t<description><![CDATA[" . $content . "]]></description>\n";
+                $feed .= "\t\t\t<pubDate>".date('r', strtotime($article['created']))."</pubDate>\n";
                 $feed .= "\t\t</item>\n"; 
 
             }

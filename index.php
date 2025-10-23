@@ -15,7 +15,7 @@ if ( isset($_GET['type']) && $_GET['type'] == 'video' ) {
 
     // Optional parameters - https://your-readeck.com/docs/api#get-/bookmarks
     $params = [
-        'limit' => 20, // Number of items per page
+        'limit' => $items_per_page, // Number of items per page
         'offset' => 0, // Pagination offset
         'type' => 'video', // Bookmark type - article, photo, or video
         'is_archived' => 0, // Filter by archived status
@@ -37,7 +37,7 @@ if ( isset($_GET['type']) && $_GET['type'] == 'video' ) {
 
         // Optional parameters - https://your-readeck.com/docs/api#get-/bookmarks
         $params = [
-            'limit' => 20, // Number of items per page
+            'limit' => $items_per_page, // Number of items per page
             'offset' => 0, // Pagination offset
             'type' => 'article',
             'is_archived' => 0, // Filter by archived status
@@ -59,7 +59,7 @@ if ( isset($_GET['type']) && $_GET['type'] == 'video' ) {
 
     // Optional parameters - https://your-readeck.com/docs/api#get-/bookmarks
     $params = [
-        'limit' => 20, // Number of items per page
+        'limit' => $items_per_page, // Number of items per page
         'offset' => 0, // Pagination offset
         'is_archived' => 0, // Filter by archived status
     ];
